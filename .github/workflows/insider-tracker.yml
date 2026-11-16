@@ -1,0 +1,46 @@
+name: Insider buy tracker
+
+on:
+  schedule:
+    # 11:30 UTC = 6:30am ET (7:30am during daylight time), Mon-Fri
+    - cron: "30 11 * * 1-5"
+  workflow_dispatch:   # lets you click "Run workflow" manually
+
+permissions:
+  contents: write      # needed to commit state.json and the CSV log
+
+concurrency:
+  group: insider-tracker
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tracker
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: python insider_tracker.py
+
+      - name: Save state and buy log
+        run: |
+          git config user.name "insider-tracker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state.json data/ digests/
+          git diff --cached --quiet || git commit -m "Tracker run $(date -u +%Y-%m-%d)"
+          git push
