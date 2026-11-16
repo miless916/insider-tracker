@@ -1,0 +1,21 @@
+{
+  "lookback_days": 4,
+  "min_value": 50000,
+  "include_directors": true,
+  "include_officers": true,
+  "include_ten_pct_owners_only": false,
+  "exclude_10b5_1": true,
+  "include_amendments": false,
+  "cluster_window_days": 30,
+  "cluster_min_insiders": 2,
+  "cluster_min_value": 100000,
+  "watchlist": [],
+  "watchlist_only": false,
+  "send_empty_digest": false,
+  "max_filings_per_run": 6000,
+  "classify_trades": true,
+  "classify_lookback_years": 3,
+  "classify_per_issuer": false,
+  "opportunistic_only": false,
+  "show_unclassified": true
+}
