@@ -2,6 +2,8 @@
 
 Emails you a clean digest every weekday morning of **open-market insider purchases** pulled from SEC Form 4 filings.
 
+Built by Miles Nienstadt (Lafayette College, Math-Economics '27). It runs automatically on GitHub Actions and surfaced the CEO buying behind my [Matador Resources (MTDR) initiation report](https://github.com/miless916/mtdr-equity-research).
+
 **What it does**
 - Reads EDGAR's daily index of every Form 4 filed (about 1,000–1,500 a day).
 - Parses each filing's XML and keeps only code **P** (open-market purchase). Grants, option exercises, gifts and sales are dropped.
@@ -56,7 +58,7 @@ The same rows are saved to `data/insider_buys.csv`, which opens correctly in Exc
 
 ## Routine vs. opportunistic labels
 
-Each buy in the digest gets a label based on the insider's own buying history, using only **prior calendar years** (no look-ahead):
+Each buy in the digest gets a label based on the insider's own buying history, using only **prior calendar years** (no look-ahead). The method follows Cohen, Malloy & Pomorski (2012), "Decoding Inside Information," *Journal of Finance* 67(3), which found that opportunistic insider trades predict future returns and routine ones do not:
 
 - **Routine**: bought in the same calendar month in each of the 3 prior years (e.g. every March).
 - **Opportunistic**: bought in each of the 3 prior years, with no repeating month.
@@ -64,7 +66,7 @@ Each buy in the digest gets a label based on the insider's own buying history, u
 
 Only buys count toward the pattern; sales don't. Opportunistic buys sort to the top of the digest.
 
-**One-time setup:** the history comes from your historical Form 4 dataset. On your own computer, run:
+**One-time setup:** the history comes from a historical Form 4 dataset. This repo's file was built from the SEC's free, public [Insider Transactions Data Sets](https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets). To rebuild it, run this on your own computer:
 
 ```bash
 pip install pandas
@@ -79,7 +81,7 @@ After that, the tracker appends every new open-market buy to `data/insider_histo
 |---|---|---|
 | `classify_trades` | true | Turn labelling on or off |
 | `classify_lookback_years` | 3 | Prior years examined |
-| `classify_per_issuer` | false | false = insider-level, as in the paper; true = insider × company |
+| `classify_per_issuer` | false | false = insider-level, as in Cohen, Malloy & Pomorski; true = insider × company |
 | `opportunistic_only` | false | Only email opportunistic buys |
 | `show_unclassified` | true | Include buys without enough history |
 
@@ -97,4 +99,4 @@ The core tracker uses only the Python standard library. Google Sheet sync needs 
 - EDGAR publishes each day's index in the evening, so a morning run covers the previous business day's filings.
 - Form 4 is due within 2 business days of the trade, so "Traded" can be a day or two before "Filed".
 - `state.json` remembers which filings were already processed and recent buys for cluster detection. The workflow commits it back to the repo after each run.
-- This is a research tool, not investment advice.
+- This is a research and educational tool, not investment advice. All data comes from public SEC filings; check the linked filing before relying on any row.
