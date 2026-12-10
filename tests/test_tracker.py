@@ -141,11 +141,33 @@ def test_sheet_sync(rows):
     assert log["appended"][0][it.OUTPUT_FIELDS.index("filing")].startswith('=HYPERLINK("https://www.sec.gov')
     # second sync: header already there -> no re-format
     assert it.sync_to_sheet(out_rows[:1]) and len(log["batch"]) == 1
+    # a sheet with an older, shorter header gets the new columns added to the header
+    log["updates"][:] = [[it.OUTPUT_FIELDS[:-2]]]
+    assert it.sync_to_sheet(out_rows[:1]) and log["updates"][-1] == [it.OUTPUT_FIELDS]
     # failure path returns False instead of crashing
     fake.service_account_from_dict = lambda d: (_ for _ in ()).throw(RuntimeError("auth failed"))
     assert it.sync_to_sheet(out_rows) is False
     del os.environ["GOOGLE_SHEET_ID"], os.environ["GOOGLE_SERVICE_ACCOUNT_JSON"]
     print("sheet sync OK")
+
+
+def test_csv_migration(tmp):
+    """An existing CSV without the industry columns is upgraded in place, then backfilled."""
+    old_fields = it.OUTPUT_FIELDS[:-2]
+    it.CSV_PATH = tmp / "migrate" / "insider_buys.csv"
+    it.CSV_PATH.parent.mkdir(parents=True)
+    with it.CSV_PATH.open("w", newline="", encoding="utf-8-sig") as f:
+        f.write(",".join(old_fields) + "\n")
+        f.write(",".join("7" if k == "issuer_cik" else "x" for k in old_fields) + "\n")
+    it.append_csv([])
+    import csv as _csv
+    with it.CSV_PATH.open(encoding="utf-8-sig", newline="") as f:
+        rows = list(_csv.DictReader(f))
+    assert list(rows[0].keys()) == it.OUTPUT_FIELDS and rows[0]["sic"] == "" and rows[0]["ticker"] == "x"
+    assert not list(it.CSV_PATH.parent.glob("insider_buys_old_*")), "old rows must not be set aside"
+    assert it.backfill_csv_industry({"7": {"sic": "1311", "industry": "Crude Petroleum & Natural Gas"}}) == 1
+    with it.CSV_PATH.open(encoding="utf-8-sig", newline="") as f:
+        assert next(_csv.DictReader(f))["industry"] == "Crude Petroleum & Natural Gas"
 
 
 def main():
@@ -156,6 +178,7 @@ def main():
     it.REQUEST_PAUSE = 0
     it.HISTORY_BASE = tmp / "data" / "insider_history.csv.gz"
     it.HISTORY_LIVE = tmp / "data" / "insider_history_live.csv"
+    it.INDUSTRY_CACHE = tmp / "data" / "issuer_industry.json"
 
     # Fake historical dataset in SEC-data-set style, then run the real exporter on it
     import subprocess, pandas as pd
@@ -186,7 +209,10 @@ def main():
             if served_index:   # only serve one day's index
                 return None
             served_index.append(url)
-            return fake_index(dt.date(2026, 11, 11))
+            # filed "yesterday", so state pruning and the cluster window behave as in a live run
+            return fake_index(dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date() - dt.timedelta(days=1))
+        if "data.sec.gov/submissions/" in url:
+            return '{"sic": "2834", "sicDescription": "Pharmaceutical Preparations"}'
         return FILINGS.get(url.replace(it.SEC_ARCHIVES, ""))
 
     it.sec_get = fake_get
@@ -216,7 +242,10 @@ def main():
     assert by["Gray Tom"]["cluster"] == "", "joint filers are one buyer -> no cluster"
     assert by["Smith John"]["value"] == "250000" and by["Patel Raj"]["avg_price"] == "40.0"
     assert "-" in by["Smith John"]["reason"] and "\u2013" not in by["Smith John"]["reason"]
-    filing_fetches = [c for c in calls if "daily-index" not in c]
+    assert all(r["sic"] == "2834" and r["industry"] == "Pharmaceutical Preparations" for r in rows)
+    sub_calls = [c for c in calls if "data.sec.gov" in c]
+    assert len(sub_calls) == len({r["issuer_cik"] for r in rows}), "one industry lookup per issuer"
+    filing_fetches = [c for c in calls if "daily-index" not in c and "data.sec.gov" not in c]
     assert len(filing_fetches) == len(FILINGS), "duplicates in index should be fetched once"
 
     html = it.DIGEST_PATH.read_text(encoding="utf-8")
@@ -232,6 +261,7 @@ def main():
 
     test_role_groups()
     test_sheet_sync(rows)
+    test_csv_migration(tmp)
 
     # copy digest out for preview
     out = Path(__file__).resolve().parents[1] / "tests" / "sample_digest.html"
