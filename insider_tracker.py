@@ -42,6 +42,8 @@ CSV_PATH = ROOT / "data" / "insider_buys.csv"
 HISTORY_BASE = ROOT / "data" / "insider_history.csv.gz"   # built once from your dataset (export_history.py)
 HISTORY_LIVE = ROOT / "data" / "insider_history_live.csv"  # new buys appended by the tracker each run
 DIGEST_PATH = ROOT / "digests" / "latest.html"
+INDUSTRY_CACHE = ROOT / "data" / "issuer_industry.json"  # issuer_cik -> SEC SIC code + description
+SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik:0>10}.json"
 
 SEC_ARCHIVES = "https://www.sec.gov/Archives/"
 REQUEST_PAUSE = 0.2  # seconds between requests (~5 req/s, well under SEC's 10/s limit)
@@ -95,6 +97,8 @@ DEFAULT_CONFIG = {
     "classify_per_issuer": False,       # False = insider-level (as in the paper); True = insider x company
     "opportunistic_only": False,        # True = digest shows only opportunistic buys
     "show_unclassified": True,          # include buys with too little history to classify
+    # Industry: SEC SIC code per issuer, cached in data/issuer_industry.json
+    "industry_backfill_per_run": 1000,  # max older issuers looked up per run (~0.2s each)
 }
 
 
@@ -482,10 +486,56 @@ def save_state(state: dict, today: dt.date, cfg: dict) -> None:
 
 
 # Spreadsheet columns, in reading order (record-keeping columns last).
+# New columns go at the END so existing CSVs and the Google Sheet keep their layout.
 OUTPUT_FIELDS = ["trade_date", "ticker", "company", "insider", "role_group", "title",
                  "trade_type", "reason", "value", "shares", "avg_price", "stake_increase_pct",
                  "joint_filing", "joint_with", "cluster", "filing", "filed",
-                 "owner_cik", "issuer_cik", "accession"]
+                 "owner_cik", "issuer_cik", "accession", "sic", "industry"]
+
+
+# --------------------------------------------------------------------------- #
+# Industry (SEC SIC code) per issuer
+# --------------------------------------------------------------------------- #
+def lookup_industries(ciks, ua: str, cache: dict, limit: int | None = None) -> int:
+    """Fill cache[cik] = {"sic", "industry"} from SEC's submissions API for CIKs not
+    cached yet. Failed lookups stay uncached and are retried next run. Returns # fetched."""
+    todo = [c for c in dict.fromkeys(str(c).lstrip("0") for c in ciks) if c and c not in cache]
+    if limit is not None:
+        todo = todo[:limit]
+    for c in todo:
+        text = sec_get(SUBMISSIONS_URL.format(cik=c), ua)
+        if text is None:
+            continue
+        try:
+            j = json.loads(text)
+        except ValueError:
+            continue
+        cache[c] = {"sic": str(j.get("sic") or ""), "industry": (j.get("sicDescription") or "").strip()}
+    return len(todo)
+
+
+def backfill_csv_industry(cache: dict) -> int:
+    """Fill sic/industry on existing CSV rows from the cache. Returns # rows filled."""
+    if not CSV_PATH.exists():
+        return 0
+    with CSV_PATH.open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    filled = 0
+    for r in rows:
+        info = cache.get((r.get("issuer_cik") or "").lstrip("0"))
+        if info and not r.get("sic") and info["sic"]:
+            r["sic"], r["industry"] = info["sic"], info["industry"]
+            filled += 1
+    if filled:
+        _write_csv(rows)
+    return filled
+
+
+def _write_csv(rows: list[dict]) -> None:
+    with CSV_PATH.open("w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=OUTPUT_FIELDS, extrasaction="ignore", restval="")
+        w.writeheader()
+        w.writerows(rows)
 
 
 def _iso(yyyymmdd: str) -> str:
@@ -515,6 +565,8 @@ def output_row(b: dict, clusters: dict) -> dict:
         "owner_cik": b["owner_cik"],
         "issuer_cik": b["issuer_cik"],
         "accession": b["accession"],
+        "sic": b.get("sic", ""),
+        "industry": b.get("industry", ""),
     }
 
 
@@ -524,7 +576,11 @@ def append_csv(rows: list[dict]) -> None:
     if CSV_PATH.exists():
         with CSV_PATH.open(encoding="utf-8-sig", newline="") as f:
             header = next(csv.reader(f), [])
-        if header != OUTPUT_FIELDS:  # old layout -> keep it aside, start fresh
+        if header != OUTPUT_FIELDS and header and set(header) <= set(OUTPUT_FIELDS):
+            # older layout missing some columns -> rewrite in place with blanks
+            with CSV_PATH.open(encoding="utf-8-sig", newline="") as f:
+                _write_csv(list(csv.DictReader(f)))
+        elif header != OUTPUT_FIELDS:  # unknown layout -> keep it aside, start fresh
             CSV_PATH.rename(CSV_PATH.with_name(f"insider_buys_old_{dt.date.today():%Y%m%d}.csv"))
     new = not CSV_PATH.exists()
     with CSV_PATH.open("a", newline="", encoding="utf-8-sig" if new else "utf-8") as f:
@@ -599,9 +655,12 @@ def sync_to_sheet(rows: list[dict]) -> bool:
         import gspread
         gc = gspread.service_account_from_dict(json.loads(creds_json))
         ws = gc.open_by_key(sheet_id).sheet1
-        if not ws.row_values(1):
+        header = ws.row_values(1)
+        if not header:
             ws.update([OUTPUT_FIELDS], "A1")
             format_sheet(ws)
+        elif header != OUTPUT_FIELDS and OUTPUT_FIELDS[:len(header)] == header:
+            ws.update([OUTPUT_FIELDS], "A1")  # new columns were added at the end
         values = []
         for r in rows:
             v = [r[k] for k in OUTPUT_FIELDS]
@@ -814,8 +873,22 @@ def main() -> int:
     html = build_html(new_buys, clusters, cfg, today)
     DIGEST_PATH.parent.mkdir(parents=True, exist_ok=True)
     DIGEST_PATH.write_text(html, encoding="utf-8")
+    # industry codes: today's buys first, then backfill older CSV rows a batch at a time
+    industry_cache = load_json(INDUSTRY_CACHE, {})
+    lookup_industries([b["issuer_cik"] for b in new_buys], ua, industry_cache)
+    for b in new_buys:
+        b.update(industry_cache.get(b["issuer_cik"].lstrip("0"), {}))
     rows = [output_row(b, clusters) for b in sorted(new_buys, key=lambda b: b["trade_date"], reverse=True)]
     append_csv(rows)
+    if CSV_PATH.exists():
+        with CSV_PATH.open(encoding="utf-8-sig", newline="") as f:
+            old_ciks = [r.get("issuer_cik", "") for r in csv.DictReader(f) if not r.get("sic")]
+        n = lookup_industries(old_ciks, ua, industry_cache, limit=cfg["industry_backfill_per_run"])
+        filled = backfill_csv_industry(industry_cache)
+        if n or filled:
+            print(f"Industry codes: looked up {n} issuers, filled {filled} older rows")
+    INDUSTRY_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    INDUSTRY_CACHE.write_text(json.dumps(industry_cache, indent=0, sort_keys=True), encoding="utf-8")
     if args.dry_run:
         print("Dry run - not touching the Google Sheet.")
     else:

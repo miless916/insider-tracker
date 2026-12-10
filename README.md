@@ -33,7 +33,9 @@ Built by Miles Nienstadt (Lafayette College, Math-Economics '27). It runs automa
 
 Every qualifying buy is added as a row to a Google Sheet. The first run sets it up: the header row is frozen, every column has filter/sort dropdowns, $ amounts are formatted, the filing links are clickable and trade types are color-coded. The daily email links to the sheet.
 
-Columns: `trade_date · ticker · company · insider · role_group · title · trade_type · reason · value · shares · avg_price · stake_increase_pct · joint_filing · joint_with · cluster · filing · filed · owner_cik · issuer_cik · accession`
+Columns: `trade_date · ticker · company · insider · role_group · title · trade_type · reason · value · shares · avg_price · stake_increase_pct · joint_filing · joint_with · cluster · filing · filed · owner_cik · issuer_cik · accession · sic · industry`
+
+`sic` and `industry` are the company's SEC Standard Industrial Classification code and its description (for example `1311`, `Crude Petroleum & Natural Gas`), read from SEC's submissions API and cached in `data/issuer_industry.json`. Older rows are filled in automatically, up to `industry_backfill_per_run` companies per run (default 1000). In the Google Sheet the two columns are added to the header, but rows written before this change stay blank there; the CSV is backfilled.
 
 - **role_group** standardizes titles and is numbered by seniority so it sorts correctly: `1 CEO`, `2 CFO`, `3 Chair`, `4 President/COO`, `5 Other officer`, `6 Director`, `7 10% owner`. Someone with several roles gets the most senior one.
 - **joint_filing** marks one purchase reported by related insiders, e.g. an executive and their trust. Joint filers count as one buyer for 🔥 clusters.
