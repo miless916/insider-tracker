@@ -35,6 +35,10 @@
 "industry": "Real Estate Investment Trusts",
 "sic": "6798"
 },
+"1043961": {
+"industry": "Laboratory Analytical Instruments",
+"sic": "3826"
+},
 "1045609": {
 "industry": "Real Estate Investment Trusts",
 "sic": "6798"
@@ -199,6 +203,10 @@
 "industry": "Short-Term Business Credit Institutions",
 "sic": "6153"
 },
+"1212545": {
+"industry": "State Commercial Banks",
+"sic": "6022"
+},
 "1218683": {
 "industry": "Finance Services",
 "sic": "6199"
@@ -206,6 +214,10 @@
 "1219120": {
 "industry": "",
 "sic": ""
+},
+"1227500": {
+"industry": "State Commercial Banks",
+"sic": "6022"
 },
 "1234006": {
 "industry": "Lessors of  Real Property, NEC",
@@ -250,6 +262,10 @@
 "1289340": {
 "industry": "Electromedical & Electrotherapeutic Apparatus",
 "sic": "3845"
+},
+"1290900": {
+"industry": "Motor Vehicle Parts & Accessories",
+"sic": "3714"
 },
 "1291855": {
 "industry": "Semiconductors & Related Devices",
@@ -419,6 +435,10 @@
 "industry": "Paperboard Mills",
 "sic": "2631"
 },
+"1452477": {
+"industry": "Real Estate Investment Trusts",
+"sic": "6798"
+},
 "1464591": {
 "industry": "Crude Petroleum & Natural Gas",
 "sic": "1311"
@@ -551,6 +571,14 @@
 "industry": "Pharmaceutical Preparations",
 "sic": "2834"
 },
+"1538849": {
+"industry": "Wholesale-Petroleum & Petroleum Products (No Bulk Stations)",
+"sic": "5172"
+},
+"1539638": {
+"industry": "State Commercial Banks",
+"sic": "6022"
+},
 "1544227": {
 "industry": "Pharmaceutical Preparations",
 "sic": "2834"
@@ -607,9 +635,17 @@
 "industry": "Real Estate Investment Trusts",
 "sic": "6798"
 },
+"1577670": {
+"industry": "Real Estate Investment Trusts",
+"sic": "6798"
+},
 "1582961": {
 "industry": "Services-Computer Programming, Data Processing, Etc.",
 "sic": "7370"
+},
+"1589526": {
+"industry": "Truck & Bus Bodies",
+"sic": "3713"
 },
 "1591956": {
 "industry": "Finance Services",
@@ -719,6 +755,10 @@
 "industry": "Finance Services",
 "sic": "6199"
 },
+"1691421": {
+"industry": "Fire, Marine & Casualty Insurance",
+"sic": "6331"
+},
 "1693736": {
 "industry": "Services-Equipment Rental & Leasing, NEC",
 "sic": "7359"
@@ -730,6 +770,10 @@
 "1697500": {
 "industry": "Oil & Gas Field Machinery & Equipment",
 "sic": "3533"
+},
+"1699039": {
+"industry": "Oil & Gas Field Services, NEC",
+"sic": "1389"
 },
 "1703057": {
 "industry": "Pharmaceutical Preparations",
@@ -767,6 +811,10 @@
 "industry": "Drilling Oil & Gas Wells",
 "sic": "1381"
 },
+"1717307": {
+"industry": "Real Estate Investment Trusts",
+"sic": "6798"
+},
 "1717547": {
 "industry": "Real Estate Investment Trusts",
 "sic": "6798"
@@ -790,6 +838,10 @@
 "1731388": {
 "industry": "Water Transportation",
 "sic": "4400"
+},
+"1734713": {
+"industry": "Agricultural Services",
+"sic": "0700"
 },
 "1739016": {
 "industry": "Mining & Quarrying of  Nonmetallic Minerals (No Fuels)",
@@ -1007,6 +1059,10 @@
 "industry": "Surgical & Medical Instruments & Apparatus",
 "sic": "3841"
 },
+"1850270": {
+"industry": "Biological Products, (No Diagnostic Substances)",
+"sic": "2836"
+},
 "1851961": {
 "industry": "Semiconductors & Related Devices",
 "sic": "3674"
@@ -1026,6 +1082,10 @@
 "1859392": {
 "industry": "Security Brokers, Dealers & Flotation Companies",
 "sic": "6211"
+},
+"1861657": {
+"industry": "Finance Services",
+"sic": "6199"
 },
 "1861974": {
 "industry": "Services-Computer Integrated Systems Design",
@@ -1090,6 +1150,10 @@
 "1901637": {
 "industry": "State Commercial Banks",
 "sic": "6022"
+},
+"1903784": {
+"industry": "Pharmaceutical Preparations",
+"sic": "2834"
 },
 "1912847": {
 "industry": "Water Transportation",
@@ -1182,6 +1246,10 @@
 "1991792": {
 "industry": "Biological Products, (No Diagnostic Substances)",
 "sic": "2836"
+},
+"1996810": {
+"industry": "Electronic & Other Electrical Equipment (No Computer Equip)",
+"sic": "3600"
 },
 "1996862": {
 "industry": "Fats & Oils",
@@ -1331,6 +1399,10 @@
 "industry": "Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics",
 "sic": "2840"
 },
+"315709": {
+"industry": "State Commercial Banks",
+"sic": "6022"
+},
 "318833": {
 "industry": "Services-Miscellaneous Repair Services",
 "sic": "7600"
@@ -1403,6 +1475,10 @@
 "industry": "Services-Medical Laboratories",
 "sic": "8071"
 },
+"763563": {
+"industry": "State Commercial Banks",
+"sic": "6022"
+},
 "763907": {
 "industry": "National Commercial Banks",
 "sic": "6021"
@@ -1423,9 +1499,21 @@
 "industry": "Industrial Organic Chemicals",
 "sic": "2860"
 },
+"7789": {
+"industry": "State Commercial Banks",
+"sic": "6022"
+},
 "788965": {
 "industry": "Electric Services",
 "sic": "4911"
+},
+"798528": {
+"industry": "Water Transportation",
+"sic": "4400"
+},
+"803164": {
+"industry": "State Commercial Banks",
+"sic": "6022"
 },
 "820318": {
 "industry": "Optical Instruments & Lenses",
@@ -1543,6 +1631,10 @@
 "industry": "Security & Commodity Brokers, Dealers, Exchanges & Services",
 "sic": "6200"
 },
+"915779": {
+"industry": "Miscellaneous Manufacturing Industries",
+"sic": "3990"
+},
 "926282": {
 "industry": "Telephone & Telegraph Apparatus",
 "sic": "3661"
@@ -1550,6 +1642,10 @@
 "933036": {
 "industry": "Services-Equipment Rental & Leasing, NEC",
 "sic": "7359"
+},
+"945394": {
+"industry": "Real Estate Investment Trusts",
+"sic": "6798"
 },
 "948320": {
 "industry": "Services-Offices & Clinics of  Doctors of  Medicine",
