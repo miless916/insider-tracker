@@ -283,6 +283,10 @@
 "industry": "Services-Computer Processing & Data Preparation",
 "sic": "7374"
 },
+"1306830": {
+"industry": "Plastic Material, Synth Resin/Rubber, Cellulos (No Glass)",
+"sic": "2820"
+},
 "1309402": {
 "industry": "Industrial Organic Chemicals",
 "sic": "2860"
@@ -306,6 +310,10 @@
 "1334933": {
 "industry": "Miscellaneous Metal Ores",
 "sic": "1090"
+},
+"1337013": {
+"industry": "Surgical & Medical Instruments & Apparatus",
+"sic": "3841"
 },
 "1337298": {
 "industry": "Industrial Organic Chemicals",
@@ -394,6 +402,10 @@
 "1418076": {
 "industry": "",
 "sic": ""
+},
+"1418135": {
+"industry": "Beverages",
+"sic": "2080"
 },
 "1420800": {
 "industry": "Orthopedic, Prosthetic & Surgical Appliances & Supplies",
@@ -679,6 +691,10 @@
 "industry": "Industrial Instruments For Measurement, Display, and Control",
 "sic": "3823"
 },
+"1619762": {
+"industry": "Services-Miscellaneous Amusement & Recreation",
+"sic": "7990"
+},
 "1620393": {
 "industry": "Real Estate Investment Trusts",
 "sic": "6798"
@@ -742,6 +758,10 @@
 "1655891": {
 "industry": "Deep Sea Foreign Transportation of  Freight",
 "sic": "4412"
+},
+"1672688": {
+"industry": "Services-Commercial Physical & Biological Research",
+"sic": "8731"
 },
 "1673358": {
 "industry": "Retail-Eating  Places",
@@ -843,6 +863,10 @@
 "industry": "Agricultural Services",
 "sic": "0700"
 },
+"1738827": {
+"industry": "Oil & Gas Field Services, NEC",
+"sic": "1389"
+},
 "1739016": {
 "industry": "Mining & Quarrying of  Nonmetallic Minerals (No Fuels)",
 "sic": "1400"
@@ -919,6 +943,10 @@
 "industry": "",
 "sic": ""
 },
+"1786248": {
+"industry": "Real Estate Investment Trusts",
+"sic": "6798"
+},
 "1790340": {
 "industry": "Pharmaceutical Preparations",
 "sic": "2834"
@@ -930,6 +958,10 @@
 "1793229": {
 "industry": "Services-Business Services, NEC",
 "sic": "7389"
+},
+"1795091": {
+"industry": "Pharmaceutical Preparations",
+"sic": "2834"
 },
 "1798562": {
 "industry": "Metal Mining",
@@ -1035,6 +1067,10 @@
 "industry": "Personal Credit Institutions",
 "sic": "6141"
 },
+"1841666": {
+"industry": "Crude Petroleum & Natural Gas",
+"sic": "1311"
+},
 "1841761": {
 "industry": "Retail-Catalog & Mail-Order Houses",
 "sic": "5961"
@@ -1075,6 +1111,10 @@
 "industry": "Bottled & Canned Soft Drinks & Carbonated Waters",
 "sic": "2086"
 },
+"1855447": {
+"industry": "Semiconductors & Related Devices",
+"sic": "3674"
+},
 "1855474": {
 "industry": "Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip",
 "sic": "3585"
@@ -1090,6 +1130,10 @@
 "1861974": {
 "industry": "Services-Computer Integrated Systems Design",
 "sic": "7373"
+},
+"1864163": {
+"industry": "Commercial Banks, NEC",
+"sic": "6029"
 },
 "1865200": {
 "industry": "Services-Motion Picture & Video Tape Production",
@@ -1174,6 +1218,10 @@
 "1930087": {
 "industry": "",
 "sic": ""
+},
+"1932072": {
+"industry": "Motorcycles, Bicycles & Parts",
+"sic": "3751"
 },
 "1937073": {
 "industry": "",
@@ -1375,6 +1423,10 @@
 "industry": "Water, Sewer, Pipeline, Comm & Power Line Construction",
 "sic": "1623"
 },
+"2115119": {
+"industry": "Savings Institution, Federally Chartered",
+"sic": "6035"
+},
 "2124472": {
 "industry": "Insurance Agents, Brokers & Service",
 "sic": "6411"
@@ -1394,6 +1446,10 @@
 "216228": {
 "industry": "Pumps & Pumping Equipment",
 "sic": "3561"
+},
+"314489": {
+"industry": "State Commercial Banks",
+"sic": "6022"
 },
 "31462": {
 "industry": "Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics",
@@ -1443,6 +1499,10 @@
 "industry": "Real Estate",
 "sic": "6500"
 },
+"69488": {
+"industry": "Plastics Products, NEC",
+"sic": "3089"
+},
 "714562": {
 "industry": "State Commercial Banks",
 "sic": "6022"
@@ -1471,9 +1531,17 @@
 "industry": "State Commercial Banks",
 "sic": "6022"
 },
+"73124": {
+"industry": "State Commercial Banks",
+"sic": "6022"
+},
 "744825": {
 "industry": "Services-Medical Laboratories",
 "sic": "8071"
+},
+"75288": {
+"industry": "Men's & Boys' Furnishgs, Work Clothg, & Allied Garments",
+"sic": "2320"
 },
 "763563": {
 "industry": "State Commercial Banks",
@@ -1482,6 +1550,14 @@
 "763907": {
 "industry": "National Commercial Banks",
 "sic": "6021"
+},
+"764038": {
+"industry": "State Commercial Banks",
+"sic": "6022"
+},
+"764065": {
+"industry": "Metal Mining",
+"sic": "1000"
 },
 "766011": {
 "industry": "Gold and Silver Ores",
@@ -1502,6 +1578,10 @@
 "7789": {
 "industry": "State Commercial Banks",
 "sic": "6022"
+},
+"785557": {
+"industry": "Services-Help Supply Services",
+"sic": "7363"
 },
 "788965": {
 "industry": "Electric Services",
@@ -1530,6 +1610,10 @@
 "857855": {
 "industry": "State Commercial Banks",
 "sic": "6022"
+},
+"862831": {
+"industry": "National Commercial Banks",
+"sic": "6021"
 },
 "866829": {
 "industry": "Oil & Gas Field Services, NEC",
@@ -1635,9 +1719,17 @@
 "industry": "Miscellaneous Manufacturing Industries",
 "sic": "3990"
 },
+"921557": {
+"industry": "State Commercial Banks",
+"sic": "6022"
+},
 "926282": {
 "industry": "Telephone & Telegraph Apparatus",
 "sic": "3661"
+},
+"926423": {
+"industry": "Search, Detection, Navigation, Guidance, Aeronautical Sys",
+"sic": "3812"
 },
 "933036": {
 "industry": "Services-Equipment Rental & Leasing, NEC",
