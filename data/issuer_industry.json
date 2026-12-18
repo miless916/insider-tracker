@@ -295,6 +295,10 @@
 "industry": "Household Audio & Video Equipment",
 "sic": "3651"
 },
+"1320760": {
+"industry": "Services-Management Consulting Services",
+"sic": "8742"
+},
 "1320854": {
 "industry": "Railroad Equipment",
 "sic": "3743"
@@ -358,6 +362,10 @@
 "1379785": {
 "industry": "",
 "sic": ""
+},
+"1381668": {
+"industry": "Savings Institution, Federally Chartered",
+"sic": "6035"
 },
 "1383414": {
 "industry": "",
@@ -643,6 +651,10 @@
 "industry": "Construction Machinery & Equip",
 "sic": "3531"
 },
+"1568194": {
+"industry": "",
+"sic": ""
+},
 "1574085": {
 "industry": "Real Estate Investment Trusts",
 "sic": "6798"
@@ -650,6 +662,10 @@
 "1577670": {
 "industry": "Real Estate Investment Trusts",
 "sic": "6798"
+},
+"1581760": {
+"industry": "Services-Computer Processing & Data Preparation",
+"sic": "7374"
 },
 "1582961": {
 "industry": "Services-Computer Programming, Data Processing, Etc.",
@@ -887,6 +903,10 @@
 "industry": "Finance Services",
 "sic": "6199"
 },
+"1756708": {
+"industry": "Retail-Catalog & Mail-Order Houses",
+"sic": "5961"
+},
 "1758021": {
 "industry": "Plastics Products, NEC",
 "sic": "3089"
@@ -926,6 +946,10 @@
 "1780312": {
 "industry": "Communications Services, NEC",
 "sic": "4899"
+},
+"1781730": {
+"industry": "Savings Institutions, Not Federally Chartered",
+"sic": "6036"
 },
 "1782170": {
 "industry": "Services-Business Services, NEC",
@@ -990,6 +1014,10 @@
 "1803914": {
 "industry": "Retail-Miscellaneous Retail",
 "sic": "5900"
+},
+"1806540": {
+"industry": "Biological Products, (No Diagnostic Substances)",
+"sic": "2836"
 },
 "1812477": {
 "industry": "Finance Services",
@@ -1139,6 +1167,10 @@
 "industry": "Services-Motion Picture & Video Tape Production",
 "sic": "7812"
 },
+"1866175": {
+"industry": "Crude Petroleum & Natural Gas",
+"sic": "1311"
+},
 "1866364": {
 "industry": "Security Brokers, Dealers & Flotation Companies",
 "sic": "6211"
@@ -1162,6 +1194,10 @@
 "1878313": {
 "industry": "Pharmaceutical Preparations",
 "sic": "2834"
+},
+"1879016": {
+"industry": "Metal Mining",
+"sic": "1000"
 },
 "1883685": {
 "industry": "Services-Miscellaneous Amusement & Recreation",
@@ -1198,6 +1234,10 @@
 "1903784": {
 "industry": "Pharmaceutical Preparations",
 "sic": "2834"
+},
+"1909747": {
+"industry": "Medicinal Chemicals & Botanical Products",
+"sic": "2833"
 },
 "1912847": {
 "industry": "Water Transportation",
@@ -1331,6 +1371,10 @@
 "industry": "Oil & Gas Field Machinery & Equipment",
 "sic": "3533"
 },
+"2023153": {
+"industry": "Retail-Furniture Stores",
+"sic": "5712"
+},
 "2026098": {
 "industry": "",
 "sic": ""
@@ -1342,6 +1386,14 @@
 "2029138": {
 "industry": "Services-Prepackaged Software",
 "sic": "7372"
+},
+"2033264": {
+"industry": "Services-Management Consulting Services",
+"sic": "8742"
+},
+"2036272": {
+"industry": "",
+"sic": ""
 },
 "2041610": {
 "industry": "Television Broadcasting Stations",
@@ -1378,6 +1430,10 @@
 "2084261": {
 "industry": "Savings Institutions, Not Federally Chartered",
 "sic": "6036"
+},
+"2087398": {
+"industry": "Gold and Silver Ores",
+"sic": "1040"
 },
 "2093101": {
 "industry": "Pharmaceutical Preparations",
@@ -1430,6 +1486,10 @@
 "2124472": {
 "industry": "Insurance Agents, Brokers & Service",
 "sic": "6411"
+},
+"2126198": {
+"industry": "Oil & Gas Field Services, NEC",
+"sic": "1389"
 },
 "2128626": {
 "industry": "Agricultural Production-Crops",
