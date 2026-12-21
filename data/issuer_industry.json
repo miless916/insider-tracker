@@ -347,6 +347,10 @@
 "industry": "Services-Prepackaged Software",
 "sic": "7372"
 },
+"1368265": {
+"industry": "Gas & Other Services Combined",
+"sic": "4932"
+},
 "1370053": {
 "industry": "Pharmaceutical Preparations",
 "sic": "2834"
@@ -498,6 +502,10 @@
 "1489993": {
 "industry": "Surgical & Medical Instruments & Apparatus",
 "sic": "3841"
+},
+"1490349": {
+"industry": "",
+"sic": ""
 },
 "1494891": {
 "industry": "Surgical & Medical Instruments & Apparatus",
@@ -822,6 +830,10 @@
 "1708259": {
 "industry": "Finance Services",
 "sic": "6199"
+},
+"1708527": {
+"industry": "Biological Products, (No Diagnostic Substances)",
+"sic": "2836"
 },
 "1710482": {
 "industry": "State Commercial Banks",
@@ -1303,6 +1315,10 @@
 "industry": "Metal Mining",
 "sic": "1000"
 },
+"1973276": {
+"industry": "Industrial Inorganic Chemicals",
+"sic": "2810"
+},
 "1979330": {
 "industry": "Savings Institutions, Not Federally Chartered",
 "sic": "6036"
@@ -1398,6 +1414,10 @@
 "2041610": {
 "industry": "Television Broadcasting Stations",
 "sic": "4833"
+},
+"2042347": {
+"industry": "Pharmaceutical Preparations",
+"sic": "2834"
 },
 "2048951": {
 "industry": "Retail-Miscellaneous Retail",
@@ -1714,6 +1734,10 @@
 "886744": {
 "industry": "Pharmaceutical Preparations",
 "sic": "2834"
+},
+"887396": {
+"industry": "Crude Petroleum & Natural Gas",
+"sic": "1311"
 },
 "890541": {
 "industry": "Commercial Banks, NEC",
