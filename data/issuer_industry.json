@@ -19,6 +19,10 @@
 "industry": "Wholesale-Farm Product Raw Materials",
 "sic": "5150"
 },
+"1021860": {
+"industry": "Oil & Gas Field Machinery & Equipment",
+"sic": "3533"
+},
 "102426": {
 "industry": "",
 "sic": ""
@@ -223,9 +227,17 @@
 "industry": "Lessors of  Real Property, NEC",
 "sic": "6519"
 },
+"1258602": {
+"industry": "Personal Credit Institutions",
+"sic": "6141"
+},
 "1259429": {
 "industry": "",
 "sic": ""
+},
+"1261654": {
+"industry": "Services-Educational Services",
+"sic": "8200"
 },
 "1266806": {
 "industry": "Electromedical & Electrotherapeutic Apparatus",
@@ -510,6 +522,10 @@
 "1494891": {
 "industry": "Surgical & Medical Instruments & Apparatus",
 "sic": "3841"
+},
+"1495320": {
+"industry": "Leather & Leather Products",
+"sic": "3100"
 },
 "1499780": {
 "industry": "Deep Sea Foreign Transportation of  Freight",
@@ -1019,6 +1035,10 @@
 "industry": "Pharmaceutical Preparations",
 "sic": "2834"
 },
+"1803491": {
+"industry": "",
+"sic": ""
+},
 "1803696": {
 "industry": "Cable & Other Pay Television Services",
 "sic": "4841"
@@ -1295,6 +1315,10 @@
 "industry": "Radio & Tv Broadcasting & Communications Equipment",
 "sic": "3663"
 },
+"1958777": {
+"industry": "Pharmaceutical Preparations",
+"sic": "2834"
+},
 "1959455": {
 "industry": "Deep Sea Foreign Transportation of  Freight",
 "sic": "4412"
@@ -1379,6 +1403,10 @@
 "industry": "Services-Employment Agencies",
 "sic": "7361"
 },
+"2020510": {
+"industry": "",
+"sic": ""
+},
 "2020932": {
 "industry": "Biological Products, (No Diagnostic Substances)",
 "sic": "2836"
@@ -1392,6 +1420,10 @@
 "sic": "5712"
 },
 "2026098": {
+"industry": "",
+"sic": ""
+},
+"2027232": {
 "industry": "",
 "sic": ""
 },
@@ -1411,6 +1443,10 @@
 "industry": "",
 "sic": ""
 },
+"2041398": {
+"industry": "",
+"sic": ""
+},
 "2041610": {
 "industry": "Television Broadcasting Stations",
 "sic": "4833"
@@ -1419,6 +1455,10 @@
 "industry": "Pharmaceutical Preparations",
 "sic": "2834"
 },
+"2047692": {
+"industry": "",
+"sic": ""
+},
 "2048951": {
 "industry": "Retail-Miscellaneous Retail",
 "sic": "5900"
@@ -1426,6 +1466,10 @@
 "2064307": {
 "industry": "Mining & Quarrying of  Nonmetallic Minerals (No Fuels)",
 "sic": "1400"
+},
+"2065812": {
+"industry": "",
+"sic": ""
 },
 "2067627": {
 "industry": "Fabricated Plate Work (Boiler Shops)",
@@ -1682,6 +1726,14 @@
 "826675": {
 "industry": "Real Estate Investment Trusts",
 "sic": "6798"
+},
+"827054": {
+"industry": "Semiconductors & Related Devices",
+"sic": "3674"
+},
+"849395": {
+"industry": "Cement, Hydraulic",
+"sic": "3241"
 },
 "850429": {
 "industry": "Rolling Drawing & Extruding of  Nonferrous Metals",
