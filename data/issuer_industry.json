@@ -19,6 +19,10 @@
 "industry": "Wholesale-Farm Product Raw Materials",
 "sic": "5150"
 },
+"102109": {
+"industry": "Wholesale-Electronic Parts & Equipment, NEC",
+"sic": "5065"
+},
 "1021860": {
 "industry": "Oil & Gas Field Machinery & Equipment",
 "sic": "3533"
@@ -491,6 +495,10 @@
 "industry": "Metal Mining",
 "sic": "1000"
 },
+"1468748": {
+"industry": "Biological Products, (No Diagnostic Substances)",
+"sic": "2836"
+},
 "1468929": {
 "industry": "Surgical & Medical Instruments & Apparatus",
 "sic": "3841"
@@ -507,9 +515,17 @@
 "industry": "State Commercial Banks",
 "sic": "6022"
 },
+"1476765": {
+"industry": "",
+"sic": ""
+},
 "1482512": {
 "industry": "Real Estate",
 "sic": "6500"
+},
+"1482541": {
+"industry": "Finance Services",
+"sic": "6199"
 },
 "1489993": {
 "industry": "Surgical & Medical Instruments & Apparatus",
@@ -1019,6 +1035,10 @@
 "industry": "Metal Mining",
 "sic": "1000"
 },
+"1800315": {
+"industry": "Pharmaceutical Preparations",
+"sic": "2834"
+},
 "1801169": {
 "industry": "Real Estate Agents & Managers (For Others)",
 "sic": "6531"
@@ -1050,6 +1070,10 @@
 "1806540": {
 "industry": "Biological Products, (No Diagnostic Substances)",
 "sic": "2836"
+},
+"1808997": {
+"industry": "Sporting & Athletic Goods, NEC",
+"sic": "3949"
 },
 "1812477": {
 "industry": "Finance Services",
@@ -1219,6 +1243,10 @@
 "industry": "Pharmaceutical Preparations",
 "sic": "2834"
 },
+"1873951": {
+"industry": "Services-Prepackaged Software",
+"sic": "7372"
+},
 "1876431": {
 "industry": "Pharmaceutical Preparations",
 "sic": "2834"
@@ -1262,6 +1290,10 @@
 "1901637": {
 "industry": "State Commercial Banks",
 "sic": "6022"
+},
+"1903382": {
+"industry": "Real Estate Investment Trusts",
+"sic": "6798"
 },
 "1903784": {
 "industry": "Pharmaceutical Preparations",
@@ -1390,6 +1422,10 @@
 "1999001": {
 "industry": "Services-Amusement & Recreation Services",
 "sic": "7900"
+},
+"2002660": {
+"industry": "",
+"sic": ""
 },
 "2007691": {
 "industry": "Finance Services",
@@ -1656,6 +1692,10 @@
 "sic": "6022"
 },
 "73124": {
+"industry": "State Commercial Banks",
+"sic": "6022"
+},
+"731653": {
 "industry": "State Commercial Banks",
 "sic": "6022"
 },
