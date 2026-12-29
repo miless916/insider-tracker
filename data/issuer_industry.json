@@ -595,6 +595,10 @@
 "industry": "",
 "sic": ""
 },
+"1514281": {
+"industry": "Real Estate Investment Trusts",
+"sic": "6798"
+},
 "1516912": {
 "industry": "State Commercial Banks",
 "sic": "6022"
@@ -959,6 +963,10 @@
 "industry": "Agricultural Production-Crops",
 "sic": "0100"
 },
+"1755755": {
+"industry": "Real Estate Investment Trusts",
+"sic": "6798"
+},
 "1755953": {
 "industry": "Finance Services",
 "sic": "6199"
@@ -1227,6 +1235,10 @@
 "industry": "Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip",
 "sic": "3585"
 },
+"1855485": {
+"industry": "Biological Products, (No Diagnostic Substances)",
+"sic": "2836"
+},
 "1859392": {
 "industry": "Security Brokers, Dealers & Flotation Companies",
 "sic": "6211"
@@ -1403,6 +1415,10 @@
 "industry": "Industrial Inorganic Chemicals",
 "sic": "2810"
 },
+"1976685": {
+"industry": "",
+"sic": ""
+},
 "1979330": {
 "industry": "Savings Institutions, Not Federally Chartered",
 "sic": "6036"
@@ -1483,6 +1499,10 @@
 "industry": "Retail-Furniture Stores",
 "sic": "5712"
 },
+"2023796": {
+"industry": "Services-Miscellaneous Amusement & Recreation",
+"sic": "7990"
+},
 "2026098": {
 "industry": "",
 "sic": ""
@@ -1530,6 +1550,10 @@
 "2048951": {
 "industry": "Retail-Miscellaneous Retail",
 "sic": "5900"
+},
+"2055592": {
+"industry": "Finance Services",
+"sic": "6199"
 },
 "2064307": {
 "industry": "Mining & Quarrying of  Nonmetallic Minerals (No Fuels)",
