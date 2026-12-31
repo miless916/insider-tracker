@@ -31,6 +31,10 @@
 "industry": "",
 "sic": ""
 },
+"1030469": {
+"industry": "State Commercial Banks",
+"sic": "6022"
+},
 "1034957": {
 "industry": "Real Estate",
 "sic": "6500"
@@ -390,6 +394,10 @@
 "1375205": {
 "industry": "Gold and Silver Ores",
 "sic": "1040"
+},
+"1376339": {
+"industry": "Surgical & Medical Instruments & Apparatus",
+"sic": "3841"
 },
 "1379785": {
 "industry": "",
@@ -871,6 +879,10 @@
 "industry": "Oil & Gas Field Services, NEC",
 "sic": "1389"
 },
+"1702750": {
+"industry": "State Commercial Banks",
+"sic": "6022"
+},
 "1703057": {
 "industry": "Pharmaceutical Preparations",
 "sic": "2834"
@@ -1207,6 +1219,10 @@
 "industry": "Crude Petroleum & Natural Gas",
 "sic": "1311"
 },
+"1848416": {
+"industry": "Agricultural Production-Crops",
+"sic": "0100"
+},
 "1849853": {
 "industry": "Surgical & Medical Instruments & Apparatus",
 "sic": "3841"
@@ -1266,6 +1282,10 @@
 "1866364": {
 "industry": "Security Brokers, Dealers & Flotation Companies",
 "sic": "6211"
+},
+"1867714": {
+"industry": "",
+"sic": ""
 },
 "1867729": {
 "industry": "Services-Computer Integrated Systems Design",
@@ -1359,6 +1379,10 @@
 "industry": "",
 "sic": ""
 },
+"1930054": {
+"industry": "",
+"sic": ""
+},
 "1930087": {
 "industry": "",
 "sic": ""
@@ -1374,6 +1398,10 @@
 "1937891": {
 "industry": "Retail-Home Furniture, Furnishings & Equipment Stores",
 "sic": "5700"
+},
+"1944558": {
+"industry": "Crude Petroleum & Natural Gas",
+"sic": "1311"
 },
 "1951089": {
 "industry": "Metal Mining",
@@ -1542,6 +1570,10 @@
 "2042347": {
 "industry": "Pharmaceutical Preparations",
 "sic": "2834"
+},
+"2044950": {
+"industry": "Biological Products, (No Diagnostic Substances)",
+"sic": "2836"
 },
 "2047692": {
 "industry": "",
@@ -1823,6 +1855,10 @@
 "industry": "Optical Instruments & Lenses",
 "sic": "3827"
 },
+"825202": {
+"industry": "",
+"sic": "0000"
+},
 "826675": {
 "industry": "Real Estate Investment Trusts",
 "sic": "6798"
@@ -1858,6 +1894,10 @@
 "874015": {
 "industry": "Pharmaceutical Preparations",
 "sic": "2834"
+},
+"874238": {
+"industry": "Heavy Construction Other Than Bldg Const - Contractors",
+"sic": "1600"
 },
 "876343": {
 "industry": "Biological Products, (No Diagnostic Substances)",
