@@ -875,6 +875,10 @@
 "industry": "Oil & Gas Field Machinery & Equipment",
 "sic": "3533"
 },
+"1698514": {
+"industry": "Oil & Gas Field Services, NEC",
+"sic": "1389"
+},
 "1699039": {
 "industry": "Oil & Gas Field Services, NEC",
 "sic": "1389"
@@ -1406,6 +1410,10 @@
 "1951089": {
 "industry": "Metal Mining",
 "sic": "1000"
+},
+"1953021": {
+"industry": "Services-Motion Picture & Video Tape Production",
+"sic": "7812"
 },
 "1953520": {
 "industry": "Real Estate Investment Trusts",
